@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev Logs | Johan Buenaventura</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/doc.css">
+</head>
+<body>
+    <div class="layout">
+
+        <aside>
+            <div class="profile-img-container">
+                <img src="images/Johan.png" alt="Profile">
+            </div>
+            <div class="identity">
+                <h1>Johan B.</h1>
+                <p>Documentation Hub</p>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-arrow-left"></i> Back to Portfolio</a></li>
+                    <li style="margin-top: 1rem; font-size: 0.8rem; text-transform: uppercase; color: #999;">Navigation
+                    </li>
+                    <li><a href="#week-12" class="active">Current Sprint</a></li>
+                    <li><a href="#midterm">Midterm Review</a></li>
+                    <li><a href="#setup">Initial Setup</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <h1 style="color: red;">Note: This is a Placeholder </h1>
+
+            <div class="doc-header">
+                <h1>Internship Log & Blog</h1>
+                <p class="doc-meta">Status: <span style="color: green;">● Active</span> | Duration: 12 Weeks</p>
+                <p style="margin-top: 1rem; max-width: 600px;">
+                    This page documents my daily learnings, bug fixes, and architectural decisions during my internship.
+                    It serves as a technical diary and progress tracker.
+                </p>
+            </div>
+
+            <article class="log-entry" id="week-12">
+                <span class="log-date">Weeks 09 - 12</span>
+                <h2><span class="tag feat">FEATURE</span> Final Polish & Deployment</h2>
+                <div class="log-body">
+                    <p>
+                        Moving towards the final stages of the internship. Focused on optimizing database queries and
+                        deploying the application to a live server.
+                    </p>
+                    <p><strong>Key Achievements:</strong></p>
+                    <ul>
+                        <li>Migrated local MySQL database to a cloud instance.</li>
+                        <li>Implemented JWT (JSON Web Tokens) for secure API authentication.</li>
+                        <li>Fixed the responsive layout issues on mobile devices.</li>
+                    </ul>
+
+                    <pre>
+// Optimization: Added Indexing to Search Query
+ALTER TABLE students ADD INDEX (last_name);
+// Result: Query time reduced from 0.4s to 0.02s</pre>
+                </div>
+            </article>
+
+            <article class="log-entry" id="midterm">
+                <span class="log-date">Weeks 05 - 08</span>
+                <h2><span class="tag bug">DEBUGGING</span> The Session Management Issue</h2>
+                <div class="log-body">
+                    <p>
+                        Encountered a critical bug where the user session would persist even after clicking "Logout."
+                        This was a security risk.
+                    </p>
+                    <p>
+                        After two days of debugging, I realized the browser cache was storing the authenticated state. I
+                        implemented a cache-control header in PHP to force a refresh on logout.
+                    </p>
+                    <pre>
+// PHP Fix for Cache Clearing
+header("Cache-Control: no-cache, no-store, must-revalidate");
+header("Pragma: no-cache");
+header("Expires: 0");</pre>
+                </div>
+            </article>
+
+            <article class="log-entry">
+                <span class="log-date">Blog Post: Week 04</span>
+                <h2>Reflecting on Backend Architecture</h2>
+                <div class="log-body">
+                    <p>
+                        During week 4, I had to choose between a Monolithic structure or Microservices. Given the scale
+                        of this internship project, I decided to stick with a Monolithic approach but kept the code
+                        modular.
+                    </p>
+                    <p>
+                        I learned that over-engineering early on is the enemy of progress. Simple, clean code is better
+                        than complex, "clever" code.
+                    </p>
+                </div>
+            </article>
+
+            <article class="log-entry" id="setup">
+                <span class="log-date">Weeks 01 - 03</span>
+                <h2><span class="tag">SETUP</span> Onboarding & Environment Setup</h2>
+                <div class="log-body">
+                    <p>
+                        <strong>Week 1:</strong> Introduction to the team and setting up the development environment (VS
+                        Code, XAMPP, Git).
+                    </p>
+                    <p>
+                        <strong>Week 2:</strong> Requirement gathering. Created the ERD (Entity Relationship Diagram)
+                        for the database.
+                    </p>
+                    <p>
+                        <strong>Week 3:</strong> Started the initial boilerplate for the frontend using HTML/CSS and
+                        basic PHP routing.
+                    </p>
+                    <pre>
+git init
+git remote add origin https://github.com/Johan/project.git
+git push -u origin main</pre>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
